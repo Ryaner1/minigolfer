@@ -25,7 +25,17 @@ img { display: block; max-width: 100%; }
 .skip, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { width: auto; height: auto; clip-path: none; z-index: 12; background: var(--lime); padding: 12px; }
 .mast { --mast-ink: #143e31; background: #fbf6e7; color: var(--mast-ink); border-bottom: 1px solid #dcdcc9; }
-body:has(.hero) .mast { position: absolute; z-index: 3; inset: 0 0 auto; background: #fbf6e7; }
+body:has(.hero) .mast {
+  --mast-ink: #fff9eb;
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  background: linear-gradient(to bottom, #221b1580, #221b1526);
+  border-color: #fff9eb40;
+}
+body:has(.hero) .mast .brand-mark { filter: brightness(0) invert(1); }
+body:has(.hero) .mast-quote { border-color: #fff9eb99; }
+body:has(.hero) .mast-quote:hover { background: #26251c66; }
 .mast-inner { min-height: 77px; display: flex; align-items: center; gap: 40px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; line-height: 1; }
 .brand-mark { display: block; width: 43px; height: auto; flex: none; }
@@ -41,41 +51,23 @@ nav a:hover, .text-link:hover, .foot-inner a:hover { text-decoration: underline;
 .mast-quote { color: var(--mast-ink); border: 1px solid #8d9d87; border-radius: 100px; min-height: 40px; font-size: 13px; gap: 16px; }
 .mast-quote:hover { background: #e9ecd9; }
 .ink { background: var(--ink); color: #fff; }
-.hero { background: #fbf6e7; color: #143e31; }
-.hero-inner {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 77px 0 0 max(clamp(23px, 5.4vw, 90px), calc((100% - 1420px) / 2));
-  display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.27fr);
-  column-gap: clamp(20px, 3vw, 58px);
-}
-.hero-copy { align-self: center; padding-block: clamp(32px, 5vh, 70px); }
-.hero-media {
-  position: relative;
-  display: block;
-  min-height: 0;
-  overflow: hidden;
-  margin-top: clamp(12px, 1.5vw, 24px);
-  border-top-left-radius: clamp(96px, 12vw, 220px);
-  background: #a8cbba;
-}
-.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 52%; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #4e4937; color: #fff9eb; }
+.hero-inner { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; padding-top: 90px; padding-bottom: 34px; }
+.hero-copy { max-width: 680px; }
+.hero-media, .hero-media::after, .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-media { z-index: -1; display: block; }
+.hero-media::after { content: ""; background: linear-gradient(90deg, rgba(40,34,24,.72), rgba(40,34,24,.53) 27%, rgba(40,34,24,.13) 54%, transparent 76%); }
+.hero-image { object-fit: cover; object-position: 65% 56%; }
 .label, .overline { font: 700 11px/1.35 "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; }
 h1, h2, h3 { font-family: var(--display); text-transform: uppercase; font-weight: 800; letter-spacing: -.035em; line-height: .91; }
 h1 em, h2 em { font-weight: inherit; }
-.hero h1 {
-  font: 600 clamp(62px, 7.25vw, 145px)/.98 var(--body);
-  text-transform: none;
-  letter-spacing: -.085em;
-}
+.hero h1 { font-size: clamp(76px, 8.8vw, 151px); line-height: .88; letter-spacing: -.04em; }
 .hero h1 span { white-space: nowrap; }
-.hero h1 em { margin-left: -.04em; color: #b84124; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.075em; }
-.lead { max-width: 34ch; margin-top: 26px; font-size: clamp(16px, 1.3vw, 21px); line-height: 1.5; color: #40584b; }
-.hero-actions { margin-top: 30px; }
-.hero-actions .primary { gap: 20px; min-height: 52px; padding: 7px 8px 7px 22px; border-radius: 100px; background: #143e31; color: #fff9e8; }
-.hero-actions .primary span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e9f5a4; color: #143e31; font-size: 18px; }
-.hero-actions .primary:hover { background: #235440; }
+.hero h1 em { color: #ffdf91; }
+.lead { max-width: 35ch; margin-top: 22px; font-size: clamp(16px, 1.28vw, 20px); line-height: 1.5; color: #fff9eb; }
+.hero-actions { margin-top: 26px; }
+.hero-actions .primary { min-height: 49px; background: #ffdf91; color: #25291b; }
+.hero-actions .primary:hover { background: #ffebaf; }
 .collection, .locations, .contact, .gallery-page { padding-block: clamp(52px, 6.1vw, 96px); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
 .section-label { display: flex; gap: 9px; align-items: center; }
@@ -169,18 +161,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .system { grid-template-columns: 1.05fr 1fr; gap: 24px; }
 }
 @media(max-width:720px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(180px, 1fr); padding: 77px 0 0; }
-  .hero-copy { padding: clamp(24px, 4vh, 42px) clamp(23px, 5.4vw, 38px); }
-  .hero h1 { font-size: clamp(56px, 12vw, 86px); line-height: .95; }
-  .lead { max-width: 38ch; margin-top: 16px; font-size: 16px; }
-  .hero-actions { margin-top: 19px; }
-  .hero-actions .primary { min-height: 45px; padding: 5px 6px 5px 18px; }
-  .hero-actions .primary span { width: 33px; height: 33px; }
-  .hero-media { margin: 0 0 0 clamp(23px, 5.4vw, 38px); border-top-left-radius: clamp(66px, 14vw, 100px); }
-  .hero-image { object-position: 42% 56%; }
+  .hero-inner { align-items: flex-start; padding-top: clamp(114px, 20dvh, 172px); padding-bottom: 35px; }
+  .hero h1 { font-size: clamp(57px, 13vw, 86px); }
+  .lead { max-width: 31ch; margin-top: 16px; font-size: 16px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-media::after { background: linear-gradient(100deg, rgba(37,30,22,.57), rgba(37,30,22,.18) 70%), linear-gradient(180deg, rgba(37,30,22,.22), transparent 72%); }
+  .hero-image { object-position: 74% 58%; }
 }
 @media(max-width:650px) {
-  .hero-inner { padding-top: 64px; }
   .mast-inner { min-height: 64px; gap:12px; }
   .brand { gap: 6px; }.brand b { font-size: 23px; }.brand-mark { width: 30px; }
   nav { gap:14px; }nav a { font-size:11px; }
