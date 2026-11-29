@@ -176,7 +176,17 @@ for (const media of document.querySelectorAll(".system .media-stage")) {
 }
 
 const archive = document.querySelector(".gallery-page");
-if (archive && new URLSearchParams(location.search).get("course") === "mini-wood") {
+
+// HTML Preview rewrites cross-page fragments as anchors on the current page.
+if (location.hostname === "htmlpreview.github.io") {
+  const destination = document.querySelector(archive ? ".mast .brand" : 'nav a[href$="Completed-work.html"]');
+  const links = archive ? 'a[href$="#courses"], a[href$="#contact"]' : ".installation";
+  for (const link of document.querySelectorAll(links)) {
+    link.href = destination.href + link.hash;
+  }
+}
+
+if (archive && new URL(document.baseURI).searchParams.get("course") === "mini-wood") {
   archive.querySelector("h1").textContent = "Mini Wood projects";
   document.title = "Mini Wood projects | MiniGolf";
   archive.querySelector(".gallery-head > p:last-child").hidden = true;
