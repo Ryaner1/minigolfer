@@ -186,12 +186,16 @@ if (location.hostname === "htmlpreview.github.io") {
   }
 }
 
-if (archive && new URL(document.baseURI).searchParams.get("course") === "mini-wood") {
-  archive.querySelector("h1").textContent = "Mini Wood projects";
-  document.title = "Mini Wood projects | MiniGolf";
-  archive.querySelector(".archive-return").hidden = false;
-  for (const project of archive.querySelectorAll(".project-detail")) {
-    project.hidden = project.dataset.system !== "mini-wood";
+if (archive) {
+  const course = new URL(document.baseURI).searchParams.get("course");
+  if (course === "mini-wood" || course === "wood-park") {
+    const heading = course === "mini-wood" ? "Mini Wood projects" : "Wood Park projects";
+    archive.querySelector("h1").textContent = heading;
+    document.title = heading + " | MiniGolf";
+    archive.querySelector(".archive-return").hidden = false;
+    for (const project of archive.querySelectorAll(".project-detail")) {
+      project.hidden = project.dataset.system !== course;
+    }
   }
 }
 

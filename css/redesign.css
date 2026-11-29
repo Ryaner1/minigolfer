@@ -157,6 +157,7 @@ footer { background: var(--night); border-top: 1px solid #545342; color: var(--c
 .foot-inner > div { display: flex; flex-wrap: wrap; gap: 20px; }
 .gallery-head { margin-bottom: clamp(20px, 2.5vw, 36px); }
 .gallery-head h1 { font-size: clamp(64px, 7.8vw, 124px); }
+.gallery-head p { max-width: 56ch; margin-top: 14px; color: var(--muted); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; }
 .project-detail { display: grid; grid-template-columns: .8fr 1.2fr; grid-template-areas: "copy photos"; align-items: center; gap: clamp(22px, 5vw, 82px); padding-block: clamp(32px, 4.5vw, 72px); border-top: 1px solid var(--line); }
 .project-detail:nth-of-type(even) { grid-template-columns: 1.2fr .8fr; grid-template-areas: "photos copy"; }
 .project-description { grid-area: copy; min-width: 0; }
