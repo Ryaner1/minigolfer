@@ -11,12 +11,14 @@ function selectSize(size) {
     const choice = system.querySelector('.packages input[value="' + size + '"]');
     choice.checked = true;
     system.querySelector(".price").textContent = choice.dataset.price;
+    system.querySelector(".area-value").textContent = choice.dataset.minArea;
   }
   for (const card of cards) {
     const system = document.getElementById(card.querySelector("[data-course]").dataset.course);
-    const price = system.querySelector(".packages input:checked").dataset.price;
+    const choice = system.querySelector(".packages input:checked");
     card.querySelector(".card-set").textContent = size + "-hole set";
-    card.querySelector(".card-price").textContent = price;
+    card.querySelector(".card-price").textContent = choice.dataset.price;
+    card.querySelector(".area-value").textContent = choice.dataset.minArea;
   }
 }
 

@@ -205,7 +205,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .card-body { padding: 17px clamp(18px, 2vw, 32px) 21px; }
 .card-body > p { color: #e1e8dd; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.5; }
 .card-footer { border-top: 1px solid #45594e; margin-top: 18px; padding-top: 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.card-offer { display: grid; gap: 2px; }
+.card-offer { display: grid; gap: 2px; min-width: 0; }
+.offer-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-width: 0; }
+.minimum-area { color: #43564c; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card-offer .minimum-area { color: #c7d2c7; }
+.card-footer .details-link, .buy-row .choose-set { flex-shrink: 0; }
 .card-set { color: #c7d2c7; font-size: 12px; }
 .card-price { font: 700 clamp(31px, 2.8vw, 44px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .details-link { font-size: 13px; font-weight: 650; display: inline-flex; gap: 12px; align-items: center; }
