@@ -79,8 +79,8 @@ h1 em, h2 em { font-weight: inherit; }
 .section-label::before { content: ""; display: inline-block; width: 17px; height: 3px; background: var(--copper); }
 h2 { font-size: clamp(52px, 6vw, 94px); }
 .section-label { color: var(--copper); }
-.section-heading h2, .gallery-head h1 { margin-top: 9px; }
-.system-description, .project-description > p:not(.overline), .gallery-head > p:last-child, .contact-grid > div > p:last-child { font-size: 15px; line-height: 1.65; color: var(--muted); }
+.section-heading h2 { margin-top: 9px; }
+.system-description, .project-description > p:not(.overline), .contact-grid > div > p:last-child { font-size: 15px; line-height: 1.65; color: var(--muted); }
 .system { display: grid; grid-template-columns: 1.42fr 1fr; gap: clamp(26px, 5vw, 84px); align-items: start; }
 .course-media, .system-info { min-width: 0; }
 .course-plan { padding: clamp(5px, .65vw, 10px); border: 1px solid var(--line); border-radius: 7px; background: #fff; }
@@ -100,8 +100,6 @@ h2 { font-size: clamp(52px, 6vw, 94px); }
 .hole-picker select { border: 0; padding: 6px; background: transparent; font-size: 13px; min-height: 38px; max-width: 170px; }
 .system-info { padding-block: 5px; }
 .system-info > .label, .project-description .overline { color: var(--copper); }
-.best-for { margin-top: 19px; padding-block: 13px; display: flex; justify-content: space-between; border-block: 1px solid var(--line); gap: 12px; font-size: 13px; }
-.best-for span { color: var(--muted); }
 .packages { margin: 19px 0 0; padding: 0; border: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .packages legend { padding: 0 0 8px; font-size: 13px; font-weight: 650; }
 .packages label { position: relative; cursor: pointer; }
@@ -156,14 +154,9 @@ form .primary:hover { background: var(--night); }
 .form-status:empty { display:none; }
 footer { background: var(--night); border-top: 1px solid #545342; color: var(--cream); }
 .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 29px; }
-.foot-inner > div, .project-index { display: flex; flex-wrap: wrap; gap: 20px; }
-.gallery-head { display: grid; grid-template-columns: 1fr minmax(220px, 34ch); align-items: end; gap: 0 7vw; }
-.gallery-head > .label { grid-column: 1 / -1; color: var(--copper); }
+.foot-inner > div { display: flex; flex-wrap: wrap; gap: 20px; }
+.gallery-head { margin-bottom: clamp(20px, 2.5vw, 36px); }
 .gallery-head h1 { font-size: clamp(64px, 7.8vw, 124px); }
-.gallery-head > p:last-child { padding-bottom: 3px; }
-.project-index { gap: 8px; margin: 28px 0 12px; }
-.project-index a { border: 1px solid var(--line); border-radius: 100px; padding: 10px 16px; font-size: 13px; font-weight: 600; }
-.project-index a:hover { background: var(--amber); }
 .project-detail { display: grid; grid-template-columns: .8fr 1.2fr; grid-template-areas: "copy photos"; align-items: center; gap: clamp(22px, 5vw, 82px); padding-block: clamp(32px, 4.5vw, 72px); border-top: 1px solid var(--line); }
 .project-detail:nth-of-type(even) { grid-template-columns: 1.2fr .8fr; grid-template-areas: "photos copy"; }
 .project-description { grid-area: copy; min-width: 0; }
@@ -211,7 +204,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .project-grid { gap:14px; }
   .installation img { height: auto; aspect-ratio: 1.75; }
   .installation > span { width: 35px; height: 35px; }
-  .gallery-head { grid-template-columns: 1fr; row-gap: 9px; }
   .project-detail, .project-detail:nth-of-type(even) { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "photos"; }
   .project-grid { row-gap: 28px; }
   .contact-grid { gap:28px; }.foot-inner { flex-wrap:wrap; }.foot-inner > div { gap:11px; }
@@ -219,7 +211,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .gallery-cta { flex-wrap:wrap; }
 }
 @media(max-width:370px) {
-  .mast-inner { gap:9px; }nav { gap:9px; }.mast-quote .arrow { display:none; } .mast-inner nav a:first-child { max-width:46px; }
+  .mast-inner { gap:9px; }nav { gap:9px; }.mast-quote .arrow { display:none; }
   .field-pair { grid-template-columns:1fr; }
 }
 
@@ -305,7 +297,7 @@ body:has(dialog[open]) { overflow: hidden; }
   text-underline-offset: 4px;
 }
 .course-projects { display: block; width: fit-content; margin: 13px 0 0 auto; color: var(--copper); }
-.archive-return { margin-block: 18px; color: var(--copper); }
+.archive-return { margin-bottom: 18px; color: var(--copper); }
 @media(max-width: 500px) {
   .detail-region .detail-top { align-items: start; flex-wrap: wrap; }
   .detail-region .detail-top h3 { font-size: 36px; }
