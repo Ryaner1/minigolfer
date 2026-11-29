@@ -84,6 +84,9 @@ if (sizeSelector) {
   selectSize(sizeSelector.querySelector(":checked").value);
   sizeSelector.addEventListener("change", event => selectSize(event.target.value));
   revealSystem(location.hash.slice(1));
+  if (location.hash === "#installations") {
+    requestAnimationFrame(() => document.getElementById("installations").scrollIntoView({ behavior: "instant" }));
+  }
   for (const link of document.querySelectorAll("[data-course]")) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
