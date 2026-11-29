@@ -4,6 +4,57 @@ const systems = [...document.querySelectorAll(".system")];
 const cards = [...document.querySelectorAll(".course-card")];
 const sizeSelector = document.querySelector(".compare-sizes");
 
+const exploreLink = document.querySelector(".hero-actions .primary");
+if (exploreLink) {
+  let lastWheelTime = -Infinity;
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) {
+      lastWheelTime = -Infinity;
+      return;
+    }
+    const sameGesture = event.timeStamp - lastWheelTime < 180;
+    if (!sameGesture && window.scrollY > 1) return;
+    if (!event.cancelable || event.defaultPrevented) return;
+
+    // A trackpad can keep sending momentum events after the section comes into view.
+    event.preventDefault();
+    lastWheelTime = event.timeStamp;
+    if (!sameGesture) exploreLink.click();
+  }, { passive: false });
+
+  for (const intro of document.querySelectorAll(".hero, .mast")) {
+    let start;
+    let movedToCourses;
+    intro.addEventListener("touchstart", event => {
+      start = window.scrollY <= 1 && event.touches.length === 1 ? event.touches[0] : null;
+      movedToCourses = false;
+    }, { passive: true });
+    intro.addEventListener("touchmove", event => {
+      if (!start || event.touches.length !== 1 || !event.cancelable) return;
+      const touch = event.touches[0];
+      const upward = start.clientY - touch.clientY;
+      if (!movedToCourses && (upward <= 0 || Math.abs(touch.clientX - start.clientX) > upward)) {
+        start = null;
+        return;
+      }
+      event.preventDefault();
+      if (!movedToCourses && upward >= 10) {
+        movedToCourses = true;
+        exploreLink.click();
+      }
+    }, { passive: false });
+  }
+
+  window.addEventListener("keydown", event => {
+    if (window.scrollY > 1 || event.defaultPrevented || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!["ArrowDown", "PageDown", " "].includes(event.key) ||
+        event.target.closest("a, button, input, select, textarea, [contenteditable]")) return;
+    event.preventDefault();
+    exploreLink.click();
+  });
+}
+
 function selectSize(size) {
   if (!sizeSelector) return;
   sizeSelector.querySelector('input[value="' + size + '"]').checked = true;
