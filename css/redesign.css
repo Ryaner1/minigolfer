@@ -229,8 +229,8 @@ body:has(dialog[open]) { overflow: hidden; }
   min-height: 100dvh;
   display: grid;
   align-content: center;
-  background: radial-gradient(ellipse at 85% 0%, #5a5940, transparent 62%), #373c2b;
-  color: var(--cream);
+  background: var(--sand);
+  color: var(--ink);
 }
 .collection > .frame { width: 100%; }
 .compare-head {
@@ -241,17 +241,17 @@ body:has(dialog[open]) { overflow: hidden; }
   margin-bottom: clamp(24px, 2.5vw, 40px);
 }
 .compare-head h2 { font-size: clamp(56px, 6.5vw, 102px); }
-.compare-head h2 em { color: var(--amber); }
+.compare-head h2 em { color: var(--copper); }
 .compare-sizes { border: 0; margin: 0; padding: 0; }
-.compare-sizes legend { margin-bottom: 7px; padding: 0; font-size: 13px; color: #ece4d1; }
-.compare-sizes > div { display: flex; gap: 3px; padding: 4px; border: 1px solid #797861; border-radius: 7px; background: #35392a; }
+.compare-sizes legend { margin-bottom: 7px; padding: 0; font-size: 13px; color: var(--muted); }
+.compare-sizes > div { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
 .compare-sizes label { position: relative; cursor: pointer; }
 .compare-sizes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .compare-sizes label span { display: block; padding: 11px 15px; font-size: 13px; font-weight: 600; border-radius: 4px; }
-.compare-sizes input:checked + span { color: var(--night); background: var(--amber); }
-.compare-sizes input:focus-visible + span { outline: 2px solid white; outline-offset: 2px; }
+.compare-sizes input:checked + span { color: var(--cream); background: var(--copper); }
+.compare-sizes input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 1.8vw, 30px); }
-.course-card { overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid #f6e5bb40; border-radius: 9px; }
+.course-card { overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; }
 .cover-link { display: block; position: relative; isolation: isolate; overflow: hidden; }
 .cover-link img { width: 100%; aspect-ratio: 1.95; height: auto; object-fit: cover; transition: transform .35s ease-out; }
 .cover-link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #241e16ec 0%, #28201978 32%, transparent 70%); }
