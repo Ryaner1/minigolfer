@@ -20,7 +20,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid #d0642d; outline-offset: 4px; }
+:focus-visible { outline: 2px solid #53816a; outline-offset: 3px; }
 .frame { max-width: 1600px; padding-inline: clamp(23px, 5.4vw, 90px); margin-inline: auto; }
 .skip, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { width: auto; height: auto; clip-path: none; z-index: 12; background: var(--lime); padding: 12px; }
@@ -111,6 +111,13 @@ form { gap: 17px; }
 form label { font-size: 13px; font-weight: 650; }
 .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 form input, form select, textarea { width: 100%; min-width: 0; border: 1px solid #afb7a6; background: #f4f5ec; padding: 11px; border-radius: 3px; font-size: 16px; }
+form :is(input, select, textarea):focus {
+  border-color: #496852;
+  outline: none;
+}
+@media (forced-colors: active) {
+  form :is(input, select, textarea):focus { border-color: Highlight; }
+}
 textarea { resize: vertical; }
 form .primary { background: var(--ink); color: white; }
 .form-status:empty { display:none; }
