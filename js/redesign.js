@@ -6,9 +6,10 @@ const sizeSelector = document.querySelector(".compare-sizes");
 
 const exploreLink = document.querySelector(".hero-actions .primary");
 if (exploreLink) {
+  const desktopScroll = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
   let lastWheelTime = -Infinity;
   window.addEventListener("wheel", event => {
-    if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) {
+    if (!desktopScroll.matches || event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) {
       lastWheelTime = -Infinity;
       return;
     }
@@ -22,31 +23,8 @@ if (exploreLink) {
     if (!sameGesture) exploreLink.click();
   }, { passive: false });
 
-  for (const intro of document.querySelectorAll(".hero, .mast")) {
-    let start;
-    let movedToCourses;
-    intro.addEventListener("touchstart", event => {
-      start = window.scrollY <= 1 && event.touches.length === 1 ? event.touches[0] : null;
-      movedToCourses = false;
-    }, { passive: true });
-    intro.addEventListener("touchmove", event => {
-      if (!start || event.touches.length !== 1 || !event.cancelable) return;
-      const touch = event.touches[0];
-      const upward = start.clientY - touch.clientY;
-      if (!movedToCourses && (upward <= 0 || Math.abs(touch.clientX - start.clientX) > upward)) {
-        start = null;
-        return;
-      }
-      event.preventDefault();
-      if (!movedToCourses && upward >= 10) {
-        movedToCourses = true;
-        exploreLink.click();
-      }
-    }, { passive: false });
-  }
-
   window.addEventListener("keydown", event => {
-    if (window.scrollY > 1 || event.defaultPrevented || event.repeat ||
+    if (!desktopScroll.matches || window.scrollY > 1 || event.defaultPrevented || event.repeat ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (!["ArrowDown", "PageDown", " "].includes(event.key) ||
         event.target.closest("a, button, input, select, textarea, [contenteditable]")) return;
