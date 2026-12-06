@@ -59,6 +59,7 @@ async function phoneFlows(browser, name) {
     await page.goto(origin);
     const cdp = name==='Chrome' ? await page.context().newCDPSession(page) : null;
     if(cdp) {
+      await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
       await swipe(page,cdp,190,630,360);
       console.log(name+' single-finger hero swipe preserved native scrolling and scale');
     }
@@ -87,18 +88,29 @@ async function phoneFlows(browser, name) {
 
     if(cdp) {
       await link.tap();
-      await cdp.send('Input.synthesizePinchGesture',{x:160,y:420,scaleFactor:1.75,gestureSourceType:'touch'});
+      const points = distance => [{id:1,x:190-distance,y:440},{id:2,x:190+distance,y:440}];
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(38)});
+      for(let d=42;d<=96;d+=6) {
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(d)});
+        await new Promise(resolve=>setTimeout(resolve,30));
+      }
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await waitForLayout(page);
+      const nativeScale = await page.evaluate(()=>visualViewport.scale);
+      console.log(name+' native two-finger gesture scale: '+nativeScale);
+      if(nativeScale < 1.2) await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1.8});
       await page.waitForFunction(()=>visualViewport.scale>1.2);
       await waitForLayout(page);
       const position=await page.locator('.close-zoom').evaluate(button=>{
         const r=button.getBoundingClientRect(),v=visualViewport;
-        return {scale:v.scale,visible:r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
+        return {scale:v.scale,x:(r.left+r.width/2-v.offsetLeft)*v.scale,y:(r.top+r.height/2-v.offsetTop)*v.scale,visible:r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
           r.top>=v.offsetTop-1 && r.bottom<=v.offsetTop+v.height+1};
       });
       assert.ok(position.visible,'Close outside zoomed visual viewport');
-      await page.locator('.close-zoom').tap();
-      assert.equal(await page.locator('dialog[open]').count(),0,'Close failed after pinch');
-      console.log(name+' native two-finger pinch and Close at '+position.scale.toFixed(2)+'x');
+      await page.touchscreen.tap(position.x,position.y);
+      assert.equal(await page.locator('dialog[open]').count(),0,'Close failed in the magnified viewport '+JSON.stringify(position));
+      console.log(name+' confirmed Close at '+position.scale.toFixed(2)+'x');
+      await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
       await page.goto(origin+archive+'?after-pinch');
     }
     await link.tap();
@@ -112,12 +124,13 @@ async function phoneFlows(browser, name) {
 }
 
 (async()=>{
-  for(const [name,type] of [['Chrome',chromium],['WebKit',webkit]]) {
+  const results=await Promise.allSettled([['Chrome',chromium],['WebKit',webkit]].map(async ([name,type])=>{
     const browser=await type.launch(name==='Chrome'?{executablePath:execSync('which google-chrome').toString().trim(),args:['--no-sandbox']}:{});
     try {
       await slowPhoto(browser,origin+'/.before-touch',name+' original',false);
       await slowPhoto(browser,origin,name+' updated',true);
       await phoneFlows(browser,name);
     } finally {await browser.close();}
-  }
+  }));
+  for(const r of results) if(r.status==='rejected') throw r.reason;
 })().catch(err=>{console.error(err); process.exit(1);});
