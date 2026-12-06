@@ -1,0 +1,18 @@
+name: Verify mobile theme
+on:
+  push:
+    branches: [codex/verify-mobile-theme]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the layouts in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/minigolf-check" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          cp .github/mobile-theme-check.cjs "$RUNNER_TEMP/minigolf-check/check.cjs"
+          python3 -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/minigolf-http.log" 2>&1 &
+          node "$RUNNER_TEMP/minigolf-check/check.cjs"
