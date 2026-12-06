@@ -1,177 +1,109 @@
-/* The same boundary is used on the stylesheet link and on mobile photos. */
+/* Both layouts use the colours, type and component styles in redesign.css. */
 @media (max-width: 720px), (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 540px) {
-  @font-face {
-    font-family: "Instrument Serif";
-    src: url("../assets/fonts/instrument-serif-italic.woff") format("woff");
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-  }
-  :root {
-    --forest: #102e27;
-    --leaf: #215745;
-    --gold: #f4d392;
-    --sheet: #f8f6ee;
-    --rule: #cecfc2;
-    --gutter: clamp(16px, 5vw, 32px);
-    --serif: "Instrument Serif", Georgia, serif;
-  }
-  body { background: var(--sheet); }
-  .frame { padding-inline: var(--gutter); }
-  .mast, body:has(.hero) .mast {
-    --mast-ink: #fffaf0;
-    position: relative; inset: auto; background: var(--forest); border: 0;
-  }
+  .frame { padding-inline: clamp(16px, 5vw, 32px); }
   .mast-inner { min-height: 60px; gap: clamp(8px, 3.2vw, 20px); }
-  .mast .brand { gap: 7px; min-height: 44px; }
+  .mast .brand { min-height: 44px; gap: 7px; }
   .mast .brand b { font-size: 24px; }
-  .mast .brand-mark { width: 30px; filter: brightness(0) invert(1); }
+  .mast .brand-mark { width: 30px; }
   .mast nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 3px; font-size: .875rem; }
-  .mast .mast-quote, body:has(.hero) .mast .mast-quote {
-    min-height: 44px; padding-inline: clamp(11px, 3.5vw, 18px); border: 1px solid #87a091;
-    border-radius: 100px; color: #fffaf0; background: transparent; font-size: .875rem;
-  }
-  .hero { background: var(--forest); color: #fffaf0; }
+  .mast .mast-quote { min-height: 44px; padding-inline: clamp(11px, 3.5vw, 18px); font-size: .875rem; }
+
   .hero-inner {
-    display: grid; align-items: start; min-height: 0;
-    padding-block: clamp(20px, 5vw, 32px) clamp(27px, 8vw, 48px);
+    align-items: flex-start;
+    min-height: clamp(350px, 50svh, 460px);
+    padding-block: clamp(88px, 12svh, 112px) 28px;
   }
-  .hero-copy { position: relative; z-index: 1; }
-  .hero h1, .compare-head h2, .locations-heading h2, .gallery-head h1, .contact h2 {
-    font-family: var(--body); font-weight: 650; text-transform: none;
-    letter-spacing: -.055em; line-height: 1.03;
-  }
-  .hero h1 { font-size: clamp(1.9rem, 8.6vw, 3.5rem); }
-  .hero h1 em, .compare-head h2 em, .locations-heading h2 em, .gallery-head h1 em, .contact h2 em {
-    font-family: var(--serif); font-weight: 400; letter-spacing: -.025em;
-  }
-  .hero h1 em { display: block; font-size: 1.24em; line-height: 1.06; color: var(--gold); }
-  .hero .lead { max-width: 24ch; margin: 15px 0 0; color: #f4f3e8; font-size: 1rem; line-height: 1.45; }
-  .hero-media { inset: auto 0 0 auto; width: min(94%, 520px); height: 100%; }
-  .hero-image { object-fit: cover; object-position: 64% 57%; transform: none; }
+  .hero h1 { font-size: clamp(1.95rem, 8.3vw, 3.5rem); line-height: .96; }
+  .hero .lead { max-width: 29ch; margin-top: 14px; font-size: 1rem; line-height: 1.45; }
+  .hero-actions { margin-top: 18px; }
+  .hero-image { object-position: center 62%; transform: none; }
   .hero-media::after {
-    background: linear-gradient(90deg, var(--forest), #102e27db 16%, #102e2740 56%, transparent 83%),
-                linear-gradient(180deg, var(--forest), #102e2770 32%, transparent 60%);
+    background: linear-gradient(110deg, rgb(40 34 24 / 82%), rgb(40 34 24 / 63%) 43%, rgb(40 34 24 / 12%) 90%);
   }
-  .hero-actions { margin-top: 21px; }
-  .hero-actions .primary { min-height: 46px; padding-inline: 21px; border-radius: 100px; color: var(--forest); background: var(--gold); }
-  .collection {
-    display: block; min-height: 0; padding-block: clamp(24px, 6vw, 40px) 32px;
-    background: var(--sheet); color: var(--forest);
-  }
+
+  .collection { display: block; min-height: 0; padding-block: 28px 32px; }
   .compare-head { display: block; margin-bottom: 15px; }
-  .compare-head h2, .locations-heading h2, .gallery-head h1, .contact h2 { font-size: clamp(2.15rem, 9.1vw, 3.2rem); }
-  .compare-head h2 em, .locations-heading h2 em, .gallery-head h1 em { font-size: 1.12em; color: var(--leaf); }
-  .compare-sizes { margin-top: 17px; width: 100%; }
-  .compare-sizes legend, .packages legend {
-    padding: 0; margin-bottom: 7px; color: #47574d; font-size: .875rem; font-weight: 650;
-  }
-  .compare-sizes > div { gap: 3px; padding: 3px; border: 1px solid var(--rule); border-radius: 9px; background: #e9ebe0; }
+  .compare-head h2, .locations-heading h2, .gallery-head h1, .contact h2 { font-size: clamp(2.5rem, 10.5vw, 3.6rem); }
+  .compare-sizes { margin-top: 16px; width: 100%; }
+  .compare-sizes legend, .packages legend { font-size: .875rem; }
   .compare-sizes label, .packages label { flex: 1; min-width: 0; }
   .compare-sizes label span, .packages label span {
     display: grid; place-items: center; min-height: 44px; padding: 4px; font-size: .94rem;
   }
-  .compare-sizes label span { border-radius: 6px; }
-  .compare-sizes input:checked + span, .packages input:checked + span { background: var(--leaf); color: white; }
   .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.6vw, 16px); }
-  .course-card {
-    display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule);
-    border-radius: 10px; background: #fffdf6; color: var(--forest);
-    --pad: clamp(9px, 2.7vw, 17px);
-  }
+  .course-card { display: flex; flex-direction: column; min-width: 0; --card-pad: clamp(9px, 2.7vw, 17px); }
   .cover-link picture, .photo picture, .media-open picture { display: block; }
-  .cover-link img { aspect-ratio: 1.65; object-fit: cover; background: #dae0cc; }
-  .cover-link::after { display: none; }
-  .cover-link h3, .detail-top h3, .installation h3, .project-description h2, .gallery-cta h2 {
-    position: static; font: 700 clamp(1.25rem, 5.3vw, 1.85rem)/1.07 var(--body);
-    text-transform: none; letter-spacing: -.045em;
-  }
-  .cover-link h3 { padding: 12px var(--pad) 0; color: var(--forest); }
-  .card-body { display: flex; flex: 1; flex-direction: column; padding: 6px var(--pad) var(--pad); }
-  .card-body > p { margin-bottom: 12px; font-size: .875rem; line-height: 1.4; color: #46534a; }
-  .card-footer { display: grid; gap: 12px; margin-top: auto; padding-top: 11px; border-color: var(--rule); }
-  .card-set { display: none; } /* The shared control gives both columns their set size. */
-  .card-offer .offer-stats { display: grid; gap: 4px; }
-  .card-price, .buy-row .price { font: 700 clamp(1.35rem, 5.7vw, 2rem)/1.1 var(--body); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-  .card-footer .minimum-area { font-size: .875rem; color: #49564a; white-space: normal; }
-  .card-footer .details-link {
-    justify-content: center; min-height: 44px; padding: 6px; background: #e5ecdf; border-radius: 6px;
-    color: var(--forest); font-size: .875rem; text-decoration: none; text-align: center;
-  }
-  .card-footer .details-link:is(:hover, :focus-visible) { background: #d3e2d0; }
+  .cover-link img { aspect-ratio: 1.55; }
+  .cover-link h3 { padding: 0 var(--card-pad) 9px; font-size: clamp(1.35rem, 6.4vw, 2.25rem); }
+  .card-body { display: flex; flex: 1; flex-direction: column; padding: var(--card-pad); }
+  .card-body > p { margin-bottom: 11px; font-size: .875rem; line-height: 1.45; }
+  .card-footer { display: grid; gap: 4px; margin-top: auto; padding-top: 10px; }
+  .card-set { display: none; } /* The shared control labels both prices. */
+  .card-offer .offer-stats, .buy-row .offer-stats { display: grid; gap: 3px; }
+  .card-price { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+  .card-footer .minimum-area { white-space: normal; }
+  .card-footer .details-link { font-size: .875rem; min-height: 44px; }
 
   .detail-region .system {
-    grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px;
-    min-height: 0; margin-top: 25px; padding: 18px var(--gutter) 23px;
-    margin-inline: calc(-1 * var(--gutter)); border-radius: 0; background: #e8eee1;
+    grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; min-height: 0;
+    margin-top: 20px; padding: clamp(12px, 4vw, 22px);
   }
   .detail-region .detail-top { flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-bottom: 10px; }
-  .detail-region .detail-top h3 { font-size: 1.85rem; }
-  .plan-toggle, .back-to-courses, .course-projects, .archive-return, .close-zoom { min-height: 44px; }
+  .detail-region .detail-top h3 { font-size: 2rem; }
+  .plan-toggle, .back-to-courses, .course-projects, .archive-return, .close-zoom, .view-bar button { min-height: 44px; }
   .back-to-courses, .course-projects, .archive-return { display: inline-flex; align-items: center; }
   .system-info { padding: 0; }
   .system-description, .project-description > p:not(.overline), .contact-grid > div > p:last-child { font-size: 1rem; line-height: 1.5; }
-  .packages { flex-wrap: nowrap; gap: 6px; }
-  .packages label span { border-radius: 6px; border-color: #9caa98; background: #f7f9f2; }
-  .packages input:checked + span { border-color: var(--leaf); }
-  .buy-row { flex-wrap: wrap; margin-top: 15px; gap: 10px; }
-  .buy-row .offer-stats { display: grid; gap: 3px; }
-  .buy-row .choose-set, form .primary { border-radius: 100px; background: var(--leaf); }
-  .course-projects { margin: 7px 0 0; color: var(--leaf); }
-  .view-bar button { min-height: 44px; }
+  .packages { flex-wrap: nowrap; }
+  .buy-row { flex-wrap: wrap; gap: 10px; }
+  .buy-row .price { font-size: 2rem; }
+  .course-projects { margin: 7px 0 0; }
   .media-stage.is-hole { display: flex; flex-direction: column; }
   .media-stage.is-hole .media-image { padding: 14px; }
-  .hole-picker { position: static; transform: none; width: 100%; max-width: none; border: 0; border-radius: 0; background: #edf1e8; }
+  .hole-picker { position: static; transform: none; width: 100%; max-width: none; border: 0; border-radius: 0; }
   .hole-picker label { flex: 1; }
   .hole-picker select { max-width: none; min-height: 46px; font-size: 1rem; }
-  .hole-picker button { padding-inline: 12px; }
+  .hole-picker button { padding-inline: 10px; }
 
-  .locations, .gallery-page { background: var(--sheet); padding-block: 34px; }
+  .locations, .gallery-page, .contact { padding-block: 34px; }
   .locations-heading { display: grid; gap: 12px; margin-bottom: 16px; }
-  .locations-heading p, .gallery-head p { margin-top: 10px; font-size: 1rem; line-height: 1.48; }
-  .locations-heading .archive-link { min-height: 44px; color: var(--leaf); border: 1px solid #9fae9c; border-radius: 100px; }
-  .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
-  .installation { border-radius: 10px; }
-  .installation h3 { font-size: clamp(1.55rem, 7vw, 2.25rem); }
+  .locations-heading p, .gallery-head p { margin-top: 10px; font-size: 1rem; line-height: 1.5; }
+  .project-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .installation h3 { font-size: clamp(2rem, 8vw, 2.75rem); }
   .installation-caption { padding: 16px; }
   .installation-footer { margin-top: 10px; padding-top: 9px; }
   .resort-feature { min-height: clamp(232px, 66vw, 340px); }
-  .ferry-feature { grid-template-rows: clamp(155px, 40vw, 260px) auto; background: #e8ecdf; }
-  .gallery-head { margin-bottom: 15px; }
-  .project-index { display: block; margin-bottom: 16px; color: var(--forest); border-block: 1px solid var(--rule); }
+  .ferry-feature { grid-template-rows: clamp(155px, 40vw, 260px) auto; }
+  .gallery-head { margin-bottom: 16px; }
+  .project-index { display: block; margin-bottom: 16px; border-block: 1px solid var(--line); }
   .project-index summary { padding-block: 13px; font-weight: 650; cursor: pointer; }
   .project-index nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 4px 10px; padding-bottom: 10px; }
-  .project-index nav a { display: flex; align-items: center; min-height: 44px; color: var(--leaf); font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; }
+  .project-index nav a { display: flex; align-items: center; min-height: 44px; color: var(--copper); font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; }
   .project-detail, .project-detail:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "photos"; gap: 14px; padding-block: 24px;
   }
-  .project-description h2, .gallery-cta h2 { font-size: clamp(1.65rem, 7vw, 2.3rem); }
+  .project-description h2, .gallery-cta h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
   .project-description strong { margin-top: 12px; }
   .thumbs button { width: clamp(44px, 16%, 76px); min-height: 44px; }
   .gallery-cta { flex-wrap: wrap; gap: 15px; }
-  .gallery-cta .button { border-radius: 100px; }
-  .contact { padding-block: 35px; background: var(--forest); }
   .contact h2 { margin: 8px 0 12px; }
   .contact h2 br { display: none; }
-  .contact h2 em { color: var(--gold); }
   .contact-grid, .contact .field-pair { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { gap: 20px; }
-  .contact form { padding: clamp(14px, 4vw, 24px); border-radius: 10px; background: var(--sheet); }
+  .contact form { padding: clamp(14px, 4vw, 24px); }
   .contact form label { font-size: .94rem; }
   .contact form input, .contact form select { min-height: 48px; }
-  .contact form :is(input, select, textarea):focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  .contact form :is(input, select, textarea):focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
   .contact form .primary { width: 100%; }
-  footer { background: var(--forest); }
   .foot-inner { align-items: center; flex-wrap: wrap; gap: 6px 18px; }
   .foot-inner a { display: inline-flex; min-height: 44px; align-items: center; }
   .foot-inner a:not(.brand) { font-size: .875rem; }
 }
+
 @media (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 540px) {
   .mast-inner { min-height: 52px; }
-  .hero-inner { padding-block: 16px 21px; }
+  .hero-inner { min-height: 0; padding-block: 70px 23px; }
   .hero h1 { font-size: clamp(1.75rem, 4.3vw, 2.5rem); }
   .hero .lead { max-width: 42ch; margin-top: 8px; }
   .hero-actions { margin-top: 11px; }
-  .hero-media { width: 53%; }
-  .hero-image { object-position: center 57%; }
 }
