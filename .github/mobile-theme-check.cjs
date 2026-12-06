@@ -37,6 +37,7 @@ const assert = require('node:assert/strict');
       for (const chunk of screenshot.toString('base64').match(/.{1,1800}/g)) console.log(chunk);
       console.log('PHONE_PREVIEW_END');
     }
+    assert.deepEqual(await theme(page),expected);
     const hero = await page.locator('.hero').boundingBox();
     const courses = await page.locator('#courses').boundingBox();
     assert.ok(Math.abs(hero.height-height) <= 1, 'Hero must fill the viewport at '+width);
@@ -49,6 +50,7 @@ const assert = require('node:assert/strict');
     assert.equal(new URL(page.url()).hash,'#courses');
     const top = await page.locator('#courses').evaluate(e=>e.getBoundingClientRect().top);
     assert.ok(Math.abs(top) <= 1, 'Course link must land at the comparison at '+width);
+    await page.locator('.cover-link img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
     console.log('HEIGHTS '+width+'x'+height+' hero='+hero.height+' courses='+courses.height);
     if (width === 390) {
       const screenshot = await page.screenshot({type:'jpeg',quality:74});
@@ -56,7 +58,6 @@ const assert = require('node:assert/strict');
       for (const chunk of screenshot.toString('base64').match(/.{1,1800}/g)) console.log(chunk);
       console.log('COURSES_PREVIEW_END');
     }
-    assert.deepEqual(await theme(page),expected);
     const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
     assert.ok(await fits(),'Home overflow '+width);
     assert.match(await page.locator('.hero-image').evaluate(i=>i.currentSrc),/summer-evening-/);
