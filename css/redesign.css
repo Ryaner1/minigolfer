@@ -117,6 +117,7 @@ h2 { font-size: clamp(52px, 6vw, 94px); }
 .archive-link:hover, .archive-link:focus-visible { color: var(--cream); background: var(--copper); }
 .project-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); }
 .installation { display: grid; position: relative; isolation: isolate; overflow: hidden; border-radius: 10px; min-width: 0; }
+.installation > picture { display: contents; }
 .installation img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .installation-caption { padding: clamp(20px, 2.4vw, 38px); }
 .installation-setting { margin-bottom: 8px; font-size: 13px; line-height: 1.4; font-weight: 600; }
@@ -334,7 +335,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .detail-region .system { grid-template-columns: minmax(0,1fr); }
 }
 
-.mobile-control-label { display: none; }
+.mobile-control-label, .project-index { display: none; }
 
 @media (max-width: 720px), (hover: none) and (pointer: coarse) {
   .arrow, .details-link .arrow { display: none; }

@@ -115,6 +115,8 @@ for (const media of document.querySelectorAll(".system .media-stage")) {
   const system = media.closest(".system");
   const image = system.querySelector(".media-image");
   const open = system.querySelector(".media-open");
+  const compactInstallation = open.querySelector("source");
+  const installationPreview = compactInstallation.getAttribute("srcset");
   const caption = system.querySelector(".media-caption");
   const picker = system.querySelector(".hole-picker");
   const select = system.querySelector(".hole-select");
@@ -122,6 +124,11 @@ for (const media of document.querySelectorAll(".system .media-stage")) {
   const name = system.querySelector("h3").textContent;
 
   function displayImage(source, description) {
+    if (source === system.querySelector('[data-view="installation"]').dataset.image) {
+      compactInstallation.srcset = installationPreview;
+    } else {
+      compactInstallation.removeAttribute("srcset");
+    }
     image.src = source;
     image.alt = description;
     open.href = source;
@@ -176,6 +183,7 @@ if (archive) {
     archive.querySelector(".archive-return").hidden = false;
     for (const project of archive.querySelectorAll(".project-detail")) {
       project.hidden = project.dataset.system !== course;
+      archive.querySelector('.project-index a[href="#' + project.id + '"]').hidden = project.hidden;
     }
   }
 }
@@ -183,11 +191,13 @@ if (archive) {
 for (const gallery of document.querySelectorAll(".project-gallery")) {
   const main = gallery.querySelector(".gallery-main");
   const large = main.querySelector("img");
+  const preview = main.querySelector("source");
   const buttons = gallery.querySelectorAll(".thumbs button");
   const name = gallery.closest("article").querySelector("h2").textContent.replace(/\.$/, "");
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      const source = button.querySelector("img").getAttribute("src");
+      const source = button.dataset.full;
+      preview.srcset = button.querySelector("img").getAttribute("src");
       large.src = source;
       large.alt = name + ", installation photo " + (index + 1);
       main.href = source;
