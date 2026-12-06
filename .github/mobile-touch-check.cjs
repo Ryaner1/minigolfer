@@ -106,7 +106,8 @@ async function phoneFlows(browser, name) {
         return {scale:v.scale,x:(r.left+r.width/2-v.offsetLeft)*v.scale,y:(r.top+r.height/2-v.offsetTop)*v.scale,visible:r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
           r.top>=v.offsetTop-1 && r.bottom<=v.offsetTop+v.height+1};
       });
-      assert.ok(position.visible,'Close outside zoomed visual viewport');
+      console.log('Zoomed Close geometry: '+JSON.stringify(position));
+      assert.ok(position.visible,'Close outside zoomed visual viewport '+JSON.stringify(position));
       await page.touchscreen.tap(position.x,position.y);
       assert.equal(await page.locator('dialog[open]').count(),0,'Close failed in the magnified viewport '+JSON.stringify(position));
       console.log(name+' confirmed Close at '+position.scale.toFixed(2)+'x');

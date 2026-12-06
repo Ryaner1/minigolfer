@@ -95,8 +95,10 @@
     display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden;
   }
   .zoom-tools {
-    z-index: 1; width: min(100%, calc(var(--viewer-width, 100vw) - 16px));
-    transform: translate(var(--viewer-x, 0px), var(--viewer-y, 0px));
+    z-index: 1; max-width: 100%;
+    width: calc((var(--viewer-width, 100vw) - 16px) / var(--viewer-ui-scale, 1));
+    transform-origin: top left;
+    transform: translate(var(--viewer-x, 0px), var(--viewer-y, 0px)) scale(var(--viewer-ui-scale, 1));
     padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
     gap: 8px; background: var(--paper);
   }

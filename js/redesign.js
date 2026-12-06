@@ -231,6 +231,7 @@ if (dialog && typeof dialog.showModal === "function") {
     dialog.style.setProperty("--viewer-x", viewport.offsetLeft + "px");
     dialog.style.setProperty("--viewer-y", viewport.offsetTop + "px");
     dialog.style.setProperty("--viewer-width", viewport.width + "px");
+    dialog.style.setProperty("--viewer-ui-scale", 1 / Math.max(1, viewport.scale));
   }
 
   for (const link of document.querySelectorAll(".zoom")) {
