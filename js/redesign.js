@@ -8,8 +8,8 @@ const exploreLink = document.querySelector(".hero-actions .primary");
 if (exploreLink) {
   const desktopScroll = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
   let lastWheelTime = -Infinity;
-  window.addEventListener("wheel", event => {
-    if (!desktopScroll.matches || event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) {
+  function handleHeroWheel(event) {
+    if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaX) >= event.deltaY) {
       lastWheelTime = -Infinity;
       return;
     }
@@ -21,16 +21,29 @@ if (exploreLink) {
     event.preventDefault();
     lastWheelTime = event.timeStamp;
     if (!sameGesture) exploreLink.click();
-  }, { passive: false });
+  }
 
-  window.addEventListener("keydown", event => {
-    if (!desktopScroll.matches || window.scrollY > 1 || event.defaultPrevented || event.repeat ||
+  function handleHeroKey(event) {
+    if (window.scrollY > 1 || event.defaultPrevented || event.repeat ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (!["ArrowDown", "PageDown", " "].includes(event.key) ||
         event.target.closest("a, button, input, select, textarea, [contenteditable]")) return;
     event.preventDefault();
     exploreLink.click();
-  });
+  }
+
+  function syncDesktopScroll() {
+    lastWheelTime = -Infinity;
+    if (desktopScroll.matches) {
+      window.addEventListener("wheel", handleHeroWheel, { passive: false });
+      window.addEventListener("keydown", handleHeroKey);
+    } else {
+      window.removeEventListener("wheel", handleHeroWheel);
+      window.removeEventListener("keydown", handleHeroKey);
+    }
+  }
+  desktopScroll.addEventListener("change", syncDesktopScroll);
+  syncDesktopScroll();
 }
 
 function selectSize(size) {
@@ -73,9 +86,9 @@ if (sizeSelector) {
   }
   window.addEventListener("hashchange", () => {
     const target = location.hash.slice(1);
+    const hiddenTarget = systems.find(system => system.id === target && system.hidden);
     revealSystem(target);
-    const active = systems.find(system => system.id === target);
-    if (active) active.scrollIntoView({ block: "start" });
+    if (hiddenTarget) hiddenTarget.scrollIntoView({ block: "start" });
   });
 }
 
@@ -210,16 +223,36 @@ const dialog = document.querySelector(".zoom-dialog");
 if (dialog && typeof dialog.showModal === "function") {
   const enlarged = dialog.querySelector(".enlarged");
   const caption = dialog.querySelector(".zoom-caption");
+  const viewport = window.visualViewport;
+
+  // Native pinch zoom moves the visual viewport within the page. Keep the
+  // mobile toolbar in that visible area while the image itself can still zoom.
+  function positionZoomTools() {
+    dialog.style.setProperty("--viewer-x", viewport.offsetLeft + "px");
+    dialog.style.setProperty("--viewer-y", viewport.offsetTop + "px");
+    dialog.style.setProperty("--viewer-width", viewport.width + "px");
+    dialog.style.setProperty("--viewer-ui-scale", 1 / Math.max(1, viewport.scale));
+  }
+
   for (const link of document.querySelectorAll(".zoom")) {
     link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
       event.preventDefault();
       enlarged.src = link.href;
       enlarged.alt = link.querySelector("img").alt;
       caption.textContent = enlarged.alt;
       dialog.showModal();
+      if (viewport) {
+        positionZoomTools();
+        viewport.addEventListener("resize", positionZoomTools);
+        viewport.addEventListener("scroll", positionZoomTools);
+      }
     });
   }
-  dialog.querySelector(".close-zoom").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    viewport?.removeEventListener("resize", positionZoomTools);
+    viewport?.removeEventListener("scroll", positionZoomTools);
+  });
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
