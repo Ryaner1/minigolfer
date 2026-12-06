@@ -10,8 +10,9 @@
 
   .hero-inner {
     align-items: flex-start;
-    min-height: clamp(350px, 50svh, 460px);
-    padding-block: clamp(88px, 12svh, 112px) 28px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-block: clamp(96px, 25svh, 240px) 32px;
   }
   .hero h1 { font-size: clamp(1.95rem, 8.3vw, 3.5rem); line-height: .96; }
   .hero .lead { max-width: 29ch; margin-top: 14px; font-size: 1rem; line-height: 1.45; }
@@ -21,10 +22,10 @@
     background: linear-gradient(110deg, rgb(40 34 24 / 82%), rgb(40 34 24 / 63%) 43%, rgb(40 34 24 / 12%) 90%);
   }
 
-  .collection { display: block; min-height: 0; padding-block: 28px 32px; }
-  .compare-head { display: block; margin-bottom: 15px; }
+  .collection { min-height: 90vh; min-height: 90svh; padding-block: clamp(44px, 7svh, 76px); }
+  .compare-head { display: block; margin-bottom: clamp(22px, 3.5svh, 34px); }
   .compare-head h2, .locations-heading h2, .gallery-head h1, .contact h2 { font-size: clamp(2.5rem, 10.5vw, 3.6rem); }
-  .compare-sizes { margin-top: 16px; width: 100%; }
+  .compare-sizes { margin-top: 22px; width: 100%; }
   .compare-sizes legend, .packages legend { font-size: .875rem; }
   .compare-sizes label, .packages label { flex: 1; min-width: 0; }
   .compare-sizes label span, .packages label span {
@@ -33,7 +34,7 @@
   .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.6vw, 16px); }
   .course-card { display: flex; flex-direction: column; min-width: 0; --card-pad: clamp(9px, 2.7vw, 17px); }
   .cover-link picture, .photo picture, .media-open picture { display: block; }
-  .cover-link img { aspect-ratio: 1.55; }
+  .cover-link img { aspect-ratio: 1.15; }
   .cover-link h3 { padding: 0 var(--card-pad) 9px; font-size: clamp(1.35rem, 6.4vw, 2.25rem); }
   .card-body { display: flex; flex: 1; flex-direction: column; padding: var(--card-pad); }
   .card-body > p { margin-bottom: 11px; font-size: .875rem; line-height: 1.45; }
@@ -102,7 +103,8 @@
 
 @media (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 540px) {
   .mast-inner { min-height: 52px; }
-  .hero-inner { min-height: 0; padding-block: 70px 23px; }
+  .hero-inner { align-items: center; padding-block: 70px 23px; }
+  .cover-link img { aspect-ratio: 1.55; }
   .hero h1 { font-size: clamp(1.75rem, 4.3vw, 2.5rem); }
   .hero .lead { max-width: 42ch; margin-top: 8px; }
   .hero-actions { margin-top: 11px; }
