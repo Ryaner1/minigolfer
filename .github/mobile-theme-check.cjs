@@ -31,6 +31,12 @@ const assert = require('node:assert/strict');
     const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
     await page.goto(address,{waitUntil:'load'});
     await page.evaluate(()=>document.fonts.ready);
+    if (width === 390) {
+      const screenshot = await page.screenshot({type:'jpeg',quality:74});
+      console.log('PHONE_PREVIEW_BEGIN');
+      for (const chunk of screenshot.toString('base64').match(/.{1,1800}/g)) console.log(chunk);
+      console.log('PHONE_PREVIEW_END');
+    }
     assert.deepEqual(await theme(page),expected);
     const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
     assert.ok(await fits(),'Home overflow '+width);
