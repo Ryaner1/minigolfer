@@ -7,12 +7,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Check the layouts in Chrome
+      - name: Fetch the original viewer for a loading comparison
+        uses: actions/checkout@v4
+        with:
+          ref: 90cb3307bb5dae5a751f00fbfc93e0216916abb7
+          path: .before-touch
+      - name: Check phone layouts and touch interactions
         run: |
           npm install --prefix "$RUNNER_TEMP/minigolf-check" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          "$RUNNER_TEMP/minigolf-check/node_modules/.bin/playwright-core" install --with-deps webkit
           cp .github/mobile-theme-check.cjs "$RUNNER_TEMP/minigolf-check/check.cjs"
+          cp .github/mobile-touch-check.cjs "$RUNNER_TEMP/minigolf-check/touch.cjs"
           python3 -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/minigolf-http.log" 2>&1 &
           node "$RUNNER_TEMP/minigolf-check/check.cjs"
+          node "$RUNNER_TEMP/minigolf-check/touch.cjs"
