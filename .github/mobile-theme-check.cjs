@@ -37,6 +37,25 @@ const assert = require('node:assert/strict');
       for (const chunk of screenshot.toString('base64').match(/.{1,1800}/g)) console.log(chunk);
       console.log('PHONE_PREVIEW_END');
     }
+    const hero = await page.locator('.hero').boundingBox();
+    const courses = await page.locator('#courses').boundingBox();
+    assert.ok(Math.abs(hero.height-height) <= 1, 'Hero must fill the viewport at '+width);
+    assert.ok(Math.abs(courses.y-height) <= 1, 'Comparison must begin on the next screen at '+width);
+    assert.ok(courses.height >= 0.9*height-1, 'Comparison section too short at '+width);
+    const button = page.locator('.hero-actions .primary');
+    const buttonBox = await button.boundingBox();
+    assert.ok(buttonBox.y+buttonBox.height <= height, 'Course link outside first screen at '+width);
+    await button.click();
+    assert.equal(new URL(page.url()).hash,'#courses');
+    const top = await page.locator('#courses').evaluate(e=>e.getBoundingClientRect().top);
+    assert.ok(Math.abs(top) <= 1, 'Course link must land at the comparison at '+width);
+    console.log('HEIGHTS '+width+'x'+height+' hero='+hero.height+' courses='+courses.height);
+    if (width === 390) {
+      const screenshot = await page.screenshot({type:'jpeg',quality:74});
+      console.log('COURSES_PREVIEW_BEGIN');
+      for (const chunk of screenshot.toString('base64').match(/.{1,1800}/g)) console.log(chunk);
+      console.log('COURSES_PREVIEW_END');
+    }
     assert.deepEqual(await theme(page),expected);
     const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
     assert.ok(await fits(),'Home overflow '+width);
