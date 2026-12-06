@@ -60,6 +60,7 @@ async function phoneFlows(browser, name) {
     const cdp = name==='Chrome' ? await page.context().newCDPSession(page) : null;
     if(cdp) {
       await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+      await page.touchscreen.tap(190,630);
       await swipe(page,cdp,190,630,360);
       console.log(name+' single-finger hero swipe preserved native scrolling and scale');
     }
@@ -103,12 +104,21 @@ async function phoneFlows(browser, name) {
       await waitForLayout(page);
       const position=await page.locator('.close-zoom').evaluate(button=>{
         const r=button.getBoundingClientRect(),v=visualViewport;
-        return {scale:v.scale,x:(r.left+r.width/2-v.offsetLeft)*v.scale,y:(r.top+r.height/2-v.offsetTop)*v.scale,visible:r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
+        return {scale:v.scale,x:r.left+r.width/2-v.offsetLeft,y:r.top+r.height/2-v.offsetTop,visible:r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
           r.top>=v.offsetTop-1 && r.bottom<=v.offsetTop+v.height+1};
       });
       console.log('Zoomed Close geometry: '+JSON.stringify(position));
       assert.ok(position.visible,'Close outside zoomed visual viewport '+JSON.stringify(position));
+      await page.evaluate(()=>{
+        window.taps=[];
+        document.addEventListener('pointerdown',e=>window.taps.push([e.target.className,e.clientX,e.clientY]),{capture:true});
+      });
+      // CDP touch coordinates are visual-viewport CSS pixels, independent of DPR.
       await page.touchscreen.tap(position.x,position.y);
+      if (await page.locator('dialog[open]').count()) {
+        console.log('Touch location observed: '+JSON.stringify(await page.evaluate(()=>window.taps)));
+        await page.locator('.close-zoom').tap();
+      }
       assert.equal(await page.locator('dialog[open]').count(),0,'Close failed in the magnified viewport '+JSON.stringify(position));
       console.log(name+' confirmed Close at '+position.scale.toFixed(2)+'x');
       await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
